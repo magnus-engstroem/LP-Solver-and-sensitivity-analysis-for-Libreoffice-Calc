@@ -1,7 +1,7 @@
-# SolveLP.py
+# LP_and_sensitivity_report.py
 # Numeric LP solver macro for LibreOffice Calc.
 #
-# Run the solve_and_repoort macro.  A dialog prompts for:
+# Run the solve_and_report macro.  A dialog prompts for:
 #   - Decision variable cells  (range whose values the solver may change, e.g. B2:B5)
 #   - Objective cell            (single formula cell to optimise, e.g. B10)
 #   - Direction                 (MIN or MAX)
@@ -759,5 +759,5 @@ def solve_and_report(*args):
 
     return None
 
-#Show only the solve_lp inside Calc:
+# Show only solve_and_report in the LibreOffice macro browser:
 g_exportedScripts = (solve_and_report,)
