@@ -15,19 +15,26 @@ A Python macro for LibreOffice Calc that solves linear programming (LP) problems
 
 The LP coefficients are extracted automatically by finite differences — the macro perturbs each decision variable and observes the change in the objective and constraint cells. You never have to write out the equations manually; you only need a linear spreadsheet model.
 
-## Installation (Linux)
+## Installation (Linux Debian)
 
 1. Make sure Python is available for LibreOffice:
    ```
    sudo apt install libreoffice-script-provider-python
    ```
-2. Copy `LP_and_sensitivity_report.py` to:
+2. Make sure scipy is available for Python
+   ```
+   sudo apt install python3-scipy
+   ```
+
+3. Copy `LP_and_sensitivity_report.py` to:
    ```
    ~/.config/libreoffice/4/user/Scripts/python/
    ```
-3. Open LibreOffice Calc and run the macro via **Tools → Macros → Run Macro → My Macros → LP_and_sensitivity_report → solve_and_report**.
+   If there is no folder `Scripts` and `Scripts/python` inside `~/.config/libreoffice/4/user/`, you can create these by using `mkdir`.
 
-4. *(Optional)* Bind it to a keyboard shortcut: **Tools → Customise → Keyboard**, then under **Category** select **Application Macros → My Macros → LP_and_sensitivity_report → solve_and_report**.
+4. Open LibreOffice Calc and run the macro via **Tools → Macros → Run Macro → My Macros → LP_and_sensitivity_report → solve_and_report**.
+
+5. *(Optional)* Bind it to a keyboard shortcut: **Tools → Customise → Keyboard**, then under **Category** select **Application Macros → My Macros → LP_and_sensitivity_report → solve_and_report**.
 
 ## Usage
 
