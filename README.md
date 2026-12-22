@@ -38,7 +38,8 @@ The LP coefficients are extracted automatically by finite differences — the ma
 
 ## Usage
 
-1. Set up your spreadsheet with formula cells for the objective and constraints.
+1. Set up your spreadsheet with formula cells for the objective and constraints. Decision variables must be a continuous range in the spreadshet, for example `B2:B5`. Objective function cell and restriction formula cells are given one by one to the solver and can be organized however you want in the spreadsheet.
+
 2. Run the macro. A dialog will appear:
 
    | Field | Description |
@@ -82,7 +83,7 @@ A value of `1E+30` means the range is unbounded in that direction.
 
 - LibreOffice (tested on LibreOffice 7+)
 - Python 3 (bundled with LibreOffice on most platforms)
-- [scipy](https://scipy.org/) — installed automatically to the macro's `pythonpath` folder on first run if not already present
+- [scipy](https://scipy.org/)
 
 ## License
 
