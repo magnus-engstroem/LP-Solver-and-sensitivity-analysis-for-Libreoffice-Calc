@@ -31,6 +31,7 @@ import os
 import re
 import subprocess
 import sys
+import scipy
 
 import unohelper
 from com.sun.star.awt import XActionListener
@@ -126,20 +127,6 @@ def _parse_constraints(text):
         result.append({"cell": cells[0], "op": m.group(2), "rhs": float(m.group(3))})
     return result
 
-
-def ensure_scipy():
-    try:
-        import scipy  # noqa: F401
-    except ImportError:
-        target = os.path.join(
-            os.path.expanduser("~"),
-            ".config/libreoffice/4/user/Scripts/python/pythonpath",
-        )
-        os.makedirs(target, exist_ok=True)
-        subprocess.check_call(
-            [sys.executable, "-m", "pip", "install", "--target", target, "scipy"]
-        )
-        sys.path.insert(0, target)
 
 
 # ── input dialog ──────────────────────────────────────────────────────────────
@@ -631,7 +618,6 @@ def _write_constraint_table(start_row, start_col, constraints, sens):
 # ── entry point ───────────────────────────────────────────────────────────────
 
 def solve_and_report(*args):
-    ensure_scipy()
     try:
         from scipy.optimize import linprog
     except ImportError:
